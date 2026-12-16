@@ -30,8 +30,9 @@ a{color:inherit}
 <style>
 nav{position:sticky;top:0;z-index:5;background:rgba(14,11,9,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
-nav b{font:400 22px 'Alfa Slab One',serif;white-space:nowrap}
-nav .links{display:flex;gap:18px;overflow-x:auto;margin-left:auto;font:15px Oswald,sans-serif;white-space:nowrap}
+nav b{font:400 22px 'Alfa Slab One',serif;white-space:nowrap;flex:none}
+@media(max-width:600px){nav b{font-size:18px}nav .links{gap:14px;font-size:14px}}
+nav .links{display:flex;gap:18px;overflow-x:auto;margin-left:auto;flex:0 1 auto;scrollbar-width:none;font:15px Oswald,sans-serif;white-space:nowrap}
 nav .links a{text-decoration:none;color:var(--mute);flex:none;padding:10px 0}
 nav .links a:hover{color:var(--ink)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#000}
