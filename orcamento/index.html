@@ -89,8 +89,7 @@ nav a.r{flex:none;font:15px Oswald,sans-serif;color:var(--mute);text-decoration:
 </div>
 <h2 id="h-extras" style="margin-top:40px">2. Adicionais</h2>
 <div class="opts" id="opts"></div>
-<div id="kmbox" hidden style="margin-top:14px;background:var(--bg);border:2px solid var(--amb);padding:18px"><label for="km" style="font:600 17px Oswald,sans-serif;display:block;margin-bottom:8px">Distância de Nova Andradina até a cidade do show, só ida, em km</label><input id="km" type="number" inputmode="numeric" min="0" step="1" placeholder="Ex.: 120" style="font:18px Oswald,sans-serif;padding:10px 12px;width:180px;max-width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line)"><label for="cars" style="font:600 17px Oswald,sans-serif;display:block;margin:14px 0 8px">Quantos carros</label><select id="cars" style="font:18px Oswald,sans-serif;padding:10px 12px;background:var(--bg2);color:var(--ink);border:1px solid var(--line)"><option value="0">Automático pelo formato</option><option value="1">1 carro</option><option value="2">2 carros</option><option value="3">3 carros</option></select>
-<div id="kmres" class="mute" style="margin-top:10px;font:16px Oswald,sans-serif"></div></div>
+<div id="kmbox" hidden style="margin-top:14px;background:var(--bg);border:2px solid var(--amb);padding:18px"><label for="km" style="font:600 17px Oswald,sans-serif;display:block;margin-bottom:8px">Distância de Nova Andradina até a cidade do show, só ida, em km</label><input id="km" type="number" inputmode="numeric" min="0" step="1" placeholder="Ex.: 120" style="font:18px Oswald,sans-serif;padding:10px 12px;width:180px;max-width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line)"><div id="kmres" class="mute" style="margin-top:10px;font:16px Oswald,sans-serif"></div></div>
 <p class="mute" style="font-size:15px;margin:16px 0 0">A banda não tem iluminação própria. Para palco, iluminação, treliça e pista de dança, montamos um orçamento à parte com parceiro de estrutura.</p>
 </div></section>
 
@@ -147,7 +146,7 @@ const FECHADAS=['2026-12-18','2026-12-19']; // datas já fechadas, formato AAAA-
 const MESES=4; // quantos meses mostrar
 const GASOLINA=6.40; // preço do litro, atualizar quando mudar
 const KM_L=13; // média do carro
-const CARROS={ac:1,tr:1,bd:2}; // carros por formato
+const CARROS={ac:2,tr:2,bd:2}; // sempre 2 carros
 const T={
  bares:{label:'Para bares e restaurantes',planos:[
   {id:'ac',nome:'Acústico ou VS',valor:400,extra:'+ 5 cervejas',itens:['Fábio Wruck e Gustavo Trivelin','Voz e violão, ou guitarra e voz com VS de bateria e baixo','3 horas de show']},
@@ -187,7 +186,7 @@ function render(){
  let tot=p.valor,linhas=[p.nome+(p.extra?' '+p.extra:''),], cons=false;
  let comb=0;const fora=S.add.has('fora');
  $('kmbox').hidden=!fora;
- const nc=S.cars||CARROS[S.plano]||1;
+ const nc=CARROS[S.plano]||2;
  if(fora&&S.km>0){comb=Math.ceil(S.km*2/KM_L*GASOLINA*nc/10)*10}
  $('kmres').textContent=fora?(S.km>0?`${S.km*2} km ida e volta ÷ ${KM_L} km/l × R$ ${GASOLINA.toFixed(2).replace('.',',')} × ${nc} carro${nc>1?'s':''} = combustível ${brl(comb)}. Alimentação e hospedagem combinadas à parte.`:'Informe a distância para calcular o combustível.'):'';
  ads.forEach(a=>{if(S.add.has(a.id)){if(a.km){tot+=comb;cons=true}else if(a.valor==null)cons=true;else tot+=a.valor;linhas.push(a.nome)}});
@@ -213,7 +212,6 @@ function cal(){
  $('cal').innerHTML=h;
 }
 function fromHash(){const h=location.hash.slice(1);if(h==='bares'||h==='eventos'){S.tipo=h;S.add.clear();S.ev=null}render()}
-$('cars').addEventListener('change',e=>{S.cars=+e.target.value;render()});
 $('km').addEventListener('input',e=>{S.km=Math.max(0,Math.round(+e.target.value||0));render()});
 $('tb-bares').addEventListener('click',()=>{location.hash='bares'});
 $('tb-eventos').addEventListener('click',()=>{location.hash='eventos'});
