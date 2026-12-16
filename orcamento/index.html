@@ -149,7 +149,7 @@ const KM_L=13; // média do carro
 const CARROS={ac:2,tr:2,bd:2}; // sempre 2 carros
 const T={
  bares:{label:'Para bares e restaurantes',planos:[
-  {id:'ac',nome:'Acústico ou VS',valor:450,itens:['Fábio Wruck e Gustavo Trivelin','Voz e violão, ou guitarra e voz com VS de bateria e baixo','3 horas de show']},
+  {id:'ac',nome:'Acústico ou VS',valor:400,ad:50,extra:'+ R$ 50 de consumação',itens:['Fábio Wruck e Gustavo Trivelin','Voz e violão, ou guitarra e voz com VS de bateria e baixo','3 horas de show']},
   {id:'tr',nome:'Acústico ampliado',valor:600,itens:['Violões com baixo e cajón, ou três violões','Som mais cheio, ainda no clima acústico','3 horas de show']},
   {id:'bd',nome:'Banda completa',valor:800,itens:['Voz, guitarra, baixo e bateria ao vivo','3 horas de show','Valor sem equipamento de som']}],
   adicionais:[{id:'som',nome:'Equipamento de som da banda',desc:'Atende até 200 pessoas',valor:500,so:['bd','tr']},{id:'fora',nome:'Show em outra cidade',desc:'Combustível de ida e volta calculado pela distância. Alimentação da equipe e, se for longe, hospedagem para 5 pessoas são combinadas à parte',valor:null,km:true}]},
@@ -183,7 +183,7 @@ function render(){
  [...S.add].forEach(k=>{if(!ads.find(a=>a.id===k))S.add.delete(k)});
  $('opts').innerHTML=ads.map(a=>`<button class="opt" data-a="${a.id}" aria-pressed="${S.add.has(a.id)}"><i class="bx"></i><div><b>${a.nome}</b><span>${a.desc}</span></div><em>${a.valor==null?'Sob consulta':'+ '+brl(a.valor)}</em></button>`).join('')||'<p class="mute" style="margin:0">Sem adicionais para este formato.</p>';
  const p=t.planos.find(x=>x.id===S.plano);
- let tot=p.valor,linhas=[p.nome+(p.extra?' '+p.extra:''),], cons=false;
+ let tot=p.valor+(p.ad||0),linhas=[p.nome+(p.extra?' '+p.extra:''),], cons=false;
  let comb=0;const fora=S.add.has('fora');
  $('kmbox').hidden=!fora;
  const nc=CARROS[S.plano]||2;
