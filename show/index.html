@@ -150,6 +150,7 @@ nav a.r{flex:none;font:15px Oswald,sans-serif;color:var(--mute);text-decoration:
 <ul class="mute" style="padding-left:20px;margin:0;max-width:70ch">
 <li>Show de 3 horas com rock nacional e internacional.</li>
 <li>O som da banda atende eventos de até 200 pessoas. Para públicos maiores, o som é orçado à parte.</li>
+<li>Fora de Nova Andradina, somamos o combustível de ida e volta, a alimentação da equipe e, quando precisa, hospedagem para 5 pessoas.</li>
 <li>Ao enviar o pedido, a gente confirma a data e fecha os detalhes com você pelo WhatsApp.</li>
 </ul>
 <p style="margin:20px 0 0"><a href="../rider/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--amb);color:var(--amb);font:600 16px Oswald,sans-serif;text-decoration:none">Ver rider técnico e mapa de palco</a></p>
@@ -173,7 +174,7 @@ const T={
   {id:'ac',nome:'Acústico ou VS',valor:400,extra:'+ 5 cervejas',itens:['Fábio Wruck e Gustavo Trivelin','Voz e violão, ou guitarra e voz com VS de bateria e baixo','3 horas de show']},
   {id:'tr',nome:'Acústico ampliado',valor:600,itens:['Violões com baixo e cajón, ou três violões','Som mais cheio, ainda no clima acústico','3 horas de show']},
   {id:'bd',nome:'Banda completa',valor:800,itens:['Voz, guitarra, baixo e bateria ao vivo','3 horas de show','Valor sem equipamento de som']}],
-  adicionais:[{id:'som',nome:'Equipamento de som da banda',desc:'Atende até 200 pessoas',valor:500,so:['bd','tr']}]},
+  adicionais:[{id:'som',nome:'Equipamento de som da banda',desc:'Atende até 200 pessoas',valor:500,so:['bd','tr']},{id:'fora',nome:'Show em outra cidade',desc:'Acrescenta o combustível de ida e volta, a alimentação da equipe e, se for longe, hospedagem para 5 pessoas. Calculado conforme a cidade',valor:null}]},
  eventos:{label:'Para casamentos, aniversários e eventos',planos:[
   {id:'tr',nome:'Acústico ampliado',valor:600,itens:['Violões com baixo e cajón, ou três violões','Ideal para cerimônia, recepção e eventos menores','3 horas de show']},
   {id:'bd',nome:'Banda completa',valor:1200,itens:['Voz, guitarra, baixo e bateria ao vivo','3 horas de rock nacional e internacional','Valor sem equipamento de som']}],
@@ -181,6 +182,7 @@ const T={
   adicionais:[
    {id:'som',nome:'Equipamento de som da banda',desc:'Atende até 200 pessoas',valor:500},
    {id:'abert',so:['bd'],nome:'Abertura acústica',desc:'Voz e violão com músico convidado, de 1h30 a 2h de rock mais leve, para a recepção e o jantar',valor:200},
+   {id:'fora',nome:'Show em outra cidade',desc:'Acrescenta o combustível de ida e volta, a alimentação da equipe e, se for longe, hospedagem para 5 pessoas. Calculado conforme a cidade',valor:null},
    {id:'estr',nome:'Estrutura completa',desc:'Palco, iluminação, treliça, som maior e pista de dança. Orçamento à parte',valor:null}]}
 };
 // =====================================
@@ -208,8 +210,8 @@ function render(){
  $('tot').textContent=brl(tot)+(cons?' +':'');
  const dt=S.data?new Date(S.data+'T12:00:00'):null;
  const dtx=dt?`${DN[dt.getDay()]}, ${dt.getDate()} de ${MN[dt.getMonth()]} de ${dt.getFullYear()}`:'';
- $('det').textContent=[S.tipo==='eventos'&&S.ev?S.ev:(S.tipo==='bares'?'Bar ou restaurante':''),linhas.join(' + '),dtx||'Data a escolher',cons?'Estrutura com orçamento à parte':''].filter(Boolean).join(' · ');
- const msg=['Olá! Vim pela página da The House e quero um orçamento.','',`Tipo: ${S.tipo==='bares'?'Bar ou restaurante':(S.ev||'Evento')}`,`Formato: ${p.nome}`,...[...S.add].map(k=>'Adicional: '+t.adicionais.find(a=>a.id===k).nome),`Data: ${dtx||'a combinar'}`,`Valor: ${brl(tot)}${p.extra?' '+p.extra:''}${cons?' + estrutura sob consulta':''}`].join('\n');
+ $('det').textContent=[S.tipo==='eventos'&&S.ev?S.ev:(S.tipo==='bares'?'Bar ou restaurante':''),linhas.join(' + '),dtx||'Data a escolher',cons?'Itens sob consulta somados depois':''].filter(Boolean).join(' · ');
+ const msg=['Olá! Vim pela página da The House e quero um orçamento.','',`Tipo: ${S.tipo==='bares'?'Bar ou restaurante':(S.ev||'Evento')}`,`Formato: ${p.nome}`,...[...S.add].map(k=>'Adicional: '+t.adicionais.find(a=>a.id===k).nome),`Data: ${dtx||'a combinar'}`,`Valor: ${brl(tot)}${p.extra?' '+p.extra:''}${cons?' + itens sob consulta':''}`].join('\n');
  $('wa').href='https://wa.me/'+FONE+'?text='+encodeURIComponent(msg);
  cal();
 }
