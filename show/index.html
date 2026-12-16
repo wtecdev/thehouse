@@ -115,6 +115,7 @@ nav a.r{flex:none;font:15px Oswald,sans-serif;color:var(--mute);text-decoration:
 </div>
 <h2 id="h-extras" style="margin-top:40px">2. Adicionais</h2>
 <div class="opts" id="opts"></div>
+<div id="kmbox" hidden style="margin-top:14px;background:var(--bg);border:2px solid var(--amb);padding:18px"><label for="km" style="font:600 17px Oswald,sans-serif;display:block;margin-bottom:8px">Distância de Nova Andradina até a cidade do show, só ida, em km</label><input id="km" type="number" inputmode="numeric" min="0" step="1" placeholder="Ex.: 120" style="font:18px Oswald,sans-serif;padding:10px 12px;width:180px;max-width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line)"><div id="kmres" class="mute" style="margin-top:10px;font:16px Oswald,sans-serif"></div></div>
 <p class="mute" style="font-size:15px;margin:16px 0 0">A banda não tem iluminação própria. Para palco, iluminação, treliça e pista de dança, montamos um orçamento à parte com parceiro de estrutura.</p>
 </div></section>
 
@@ -169,12 +170,15 @@ nav a.r{flex:none;font:15px Oswald,sans-serif;color:var(--mute);text-decoration:
 const FONE='5567994269955';
 const FECHADAS=['2026-12-18','2026-12-19']; // datas já fechadas, formato AAAA-MM-DD
 const MESES=4; // quantos meses mostrar
+const GASOLINA=6.40; // preço do litro, atualizar quando mudar
+const KM_L=13; // média do carro
+const CARROS={ac:1,tr:1,bd:2}; // carros por formato
 const T={
  bares:{label:'Para bares e restaurantes',planos:[
   {id:'ac',nome:'Acústico ou VS',valor:400,extra:'+ 5 cervejas',itens:['Fábio Wruck e Gustavo Trivelin','Voz e violão, ou guitarra e voz com VS de bateria e baixo','3 horas de show']},
   {id:'tr',nome:'Acústico ampliado',valor:600,itens:['Violões com baixo e cajón, ou três violões','Som mais cheio, ainda no clima acústico','3 horas de show']},
   {id:'bd',nome:'Banda completa',valor:800,itens:['Voz, guitarra, baixo e bateria ao vivo','3 horas de show','Valor sem equipamento de som']}],
-  adicionais:[{id:'som',nome:'Equipamento de som da banda',desc:'Atende até 200 pessoas',valor:500,so:['bd','tr']},{id:'fora',nome:'Show em outra cidade',desc:'Acrescenta o combustível de ida e volta, a alimentação da equipe e, se for longe, hospedagem para 5 pessoas. Calculado conforme a cidade',valor:null}]},
+  adicionais:[{id:'som',nome:'Equipamento de som da banda',desc:'Atende até 200 pessoas',valor:500,so:['bd','tr']},{id:'fora',nome:'Show em outra cidade',desc:'Combustível de ida e volta calculado pela distância. Alimentação da equipe e, se for longe, hospedagem para 5 pessoas são combinadas à parte',valor:null,km:true}]},
  eventos:{label:'Para casamentos, aniversários e eventos',planos:[
   {id:'tr',nome:'Acústico ampliado',valor:600,itens:['Violões com baixo e cajón, ou três violões','Ideal para cerimônia, recepção e eventos menores','3 horas de show']},
   {id:'bd',nome:'Banda completa',valor:1200,itens:['Voz, guitarra, baixo e bateria ao vivo','3 horas de rock nacional e internacional','Valor sem equipamento de som']}],
@@ -191,7 +195,7 @@ const brl=v=>'R$ '+v.toLocaleString('pt-BR');
 const MN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const DN=['dom','seg','ter','qua','qui','sex','sáb'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let S={tipo:'bares',plano:'ac',ev:null,add:new Set(),data:null};
+let S={tipo:'bares',plano:'ac',ev:null,add:new Set(),data:null,km:0};
 
 function render(){
  const t=T[S.tipo];
@@ -206,12 +210,16 @@ function render(){
  $('opts').innerHTML=ads.map(a=>`<button class="opt" data-a="${a.id}" aria-pressed="${S.add.has(a.id)}"><i class="bx"></i><div><b>${a.nome}</b><span>${a.desc}</span></div><em>${a.valor==null?'Sob consulta':'+ '+brl(a.valor)}</em></button>`).join('')||'<p class="mute" style="margin:0">Sem adicionais para este formato.</p>';
  const p=t.planos.find(x=>x.id===S.plano);
  let tot=p.valor,linhas=[p.nome+(p.extra?' '+p.extra:''),], cons=false;
- ads.forEach(a=>{if(S.add.has(a.id)){if(a.valor==null)cons=true;else tot+=a.valor;linhas.push(a.nome)}});
+ let comb=0;const fora=S.add.has('fora');
+ $('kmbox').hidden=!fora;
+ if(fora&&S.km>0){comb=Math.ceil(S.km*2/KM_L*GASOLINA*(CARROS[S.plano]||1)/10)*10}
+ $('kmres').textContent=fora?(S.km>0?`${S.km*2} km ida e volta, ${CARROS[S.plano]||1} carro${(CARROS[S.plano]||1)>1?'s':''}: combustível ${brl(comb)}. Alimentação e hospedagem combinadas à parte.`:'Informe a distância para calcular o combustível.'):'';
+ ads.forEach(a=>{if(S.add.has(a.id)){if(a.km){tot+=comb;cons=true}else if(a.valor==null)cons=true;else tot+=a.valor;linhas.push(a.nome)}});
  $('tot').textContent=brl(tot)+(cons?' +':'');
  const dt=S.data?new Date(S.data+'T12:00:00'):null;
  const dtx=dt?`${DN[dt.getDay()]}, ${dt.getDate()} de ${MN[dt.getMonth()]} de ${dt.getFullYear()}`:'';
  $('det').textContent=[S.tipo==='eventos'&&S.ev?S.ev:(S.tipo==='bares'?'Bar ou restaurante':''),linhas.join(' + '),dtx||'Data a escolher',cons?'Itens sob consulta somados depois':''].filter(Boolean).join(' · ');
- const msg=['Olá! Vim pela página da The House e quero um orçamento.','',`Tipo: ${S.tipo==='bares'?'Bar ou restaurante':(S.ev||'Evento')}`,`Formato: ${p.nome}`,...[...S.add].map(k=>'Adicional: '+t.adicionais.find(a=>a.id===k).nome),`Data: ${dtx||'a combinar'}`,`Valor: ${brl(tot)}${p.extra?' '+p.extra:''}${cons?' + itens sob consulta':''}`].join('\n');
+ const msg=['Olá! Vim pela página da The House e quero um orçamento.','',`Tipo: ${S.tipo==='bares'?'Bar ou restaurante':(S.ev||'Evento')}`,`Formato: ${p.nome}`,...[...S.add].map(k=>'Adicional: '+t.adicionais.find(a=>a.id===k).nome+(k==='fora'&&S.km>0?` a ${S.km} km, combustível ${brl(comb)}`:'')),`Data: ${dtx||'a combinar'}`,`Valor: ${brl(tot)}${p.extra?' '+p.extra:''}${cons?' + itens sob consulta':''}`].join('\n');
  $('wa').href='https://wa.me/'+FONE+'?text='+encodeURIComponent(msg);
  cal();
 }
@@ -229,6 +237,7 @@ function cal(){
  $('cal').innerHTML=h;
 }
 function fromHash(){const h=location.hash.slice(1);if(h==='bares'||h==='eventos'){S.tipo=h;S.add.clear();S.ev=null}render()}
+$('km').addEventListener('input',e=>{S.km=Math.max(0,Math.round(+e.target.value||0));render()});
 $('tb-bares').addEventListener('click',()=>{location.hash='bares'});
 $('tb-eventos').addEventListener('click',()=>{location.hash='eventos'});
 window.addEventListener('hashchange',fromHash);
