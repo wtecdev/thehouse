@@ -147,6 +147,12 @@ blockquote{margin:28px 0 0;padding-left:20px;border-left:4px solid var(--amb);fo
 </div></section>
 
 <style>
+.vids2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;margin-top:28px;align-items:start}
+.vids2 video{width:100%;background:#000;border:1px solid var(--line)}
+.vids2>div:first-child video{aspect-ratio:9/16;object-fit:cover}
+.vids2>div:last-child video{aspect-ratio:16/9;object-fit:cover}
+.vids2 p{font:15px Oswald,sans-serif;color:var(--mute);margin:10px 0 0}
+@media(max-width:700px){.vids2{grid-template-columns:1fr}}
 .vid1{margin-top:28px;max-width:960px}
 .vid1 video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border:1px solid var(--line)}
 .vid1 p{font:15px Oswald,sans-serif;color:var(--mute);margin:10px 0 0}
@@ -154,7 +160,7 @@ blockquote{margin:28px 0 0;padding-left:20px;border-left:4px solid var(--amb);fo
 <section id="videos"><div class="wrap">
 <div class="label">Ao vivo</div>
 <h2>Veja a banda tocando</h2>
-<div class="vid1"><video src="../vid/v1.mp4" poster="../img/poster.jpg" controls playsinline preload="none"></video><p>Nômade Rock, ao vivo. Mais vídeos no <a href="https://www.instagram.com/thehousebandrock/">Instagram da banda</a>.</p></div>
+<div class="vids2"><div><video src="../vid/aovivo.mp4" poster="../img/poster_aovivo.jpg" controls playsinline preload="none"></video><p>Trechos do repertório ao vivo</p></div><div><video src="../vid/v1.mp4" poster="../img/poster.jpg" controls playsinline preload="none"></video><p>Nômade Rock, ao vivo. Mais vídeos no <a href="https://www.instagram.com/thehousebandrock/">Instagram da banda</a>.</p></div></div>
 </div></section>
 
 <style>
