@@ -40,6 +40,18 @@ nav a.r{flex:none;font:15px Oswald,sans-serif;color:var(--mute);text-decoration:
 .hero .wrap{position:relative;padding-bottom:40px;width:100%}
 .hero h1{font-size:clamp(40px,7vw,76px);margin-bottom:12px}
 .hero p{max-width:56ch;margin:0;font-size:18px}
+@media(max-width:899px){
+.hero{min-height:0;padding-top:calc(56.25vw - 30px);background:#0e0b09 url(../img/palco.jpg) center top/100% auto no-repeat}
+.hero::before{background:linear-gradient(180deg,rgba(14,11,9,0) 0,rgba(14,11,9,0) calc(56.25vw - 90px),#0e0b09 calc(56.25vw - 10px))}
+.hero .wrap{padding-top:0;padding-bottom:28px}
+}
+@media(min-width:900px){
+.hero{min-height:max(460px,34.8vw);align-items:center;background:#0e0b09}
+.hero::before{left:auto;width:62%;background:linear-gradient(90deg,#0e0b09,rgba(14,11,9,0) 12%),url(../img/palco.jpg) center 30%/cover}
+.hero .wrap{padding:40px 24px}
+.hero .wrap>*{max-width:36%}
+.hero h1{font-size:clamp(40px,4.4vw,72px)}
+}
 .tabs{display:inline-flex;margin-top:24px;border:2px solid var(--amb)}
 .tabs button{background:none;border:0;padding:12px 22px;min-height:48px;font:600 17px Oswald,sans-serif}
 .tabs button[aria-pressed=true]{background:var(--amb);color:#1a0f05}
